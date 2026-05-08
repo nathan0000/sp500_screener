@@ -18,7 +18,7 @@ from market_data import MarketDataModule
 from charting import ChartGenerator
 import patterns as p
 from options import OptionDataModule
-from config import SP500_SYMBOLS
+from config import get_ibkr_symbols, DEFAULT_INDEX
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -108,7 +108,7 @@ class SPScreener:
     def run_screen(self, symbols=None, reversal_method='golden_cross',
                    generate_charts=False, delay=0.2):
         if symbols is None:
-            symbols = SP500_SYMBOLS
+            symbols = get_ibkr_symbols(DEFAULT_INDEX)
 
         self.results = []
         self.pattern_hits = {p: [] for p in self.pattern_hits}
@@ -266,7 +266,7 @@ def main():
     args = parser.parse_args()
 
     screener = SPScreener(max_workers=args.workers)
-    screener.run_screen(symbols="AAPL GOOGL MSFT AMZN META SPY".split(), reversal_method=args.method,
+    screener.run_screen(reversal_method=args.method,
                         generate_charts=args.charts,
                         delay=args.delay)
 

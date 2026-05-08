@@ -9,7 +9,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import mplfinance as mpf
 from datetime import datetime
-from patterns import find_support_resistance  # import from patterns
+from patterns import find_support_resistance, find_support_resistance_with_strength  # import from patterns
 
 class ChartGenerator:
     def __init__(self, output_dir="charts"):
@@ -34,6 +34,9 @@ class ChartGenerator:
 
         # Find support and resistance levels (using imported function)
         sup_levels, res_levels = find_support_resistance(df_plot, lookback=min(100, len(df_plot)))
+        sup_levels_detail, res_levels_detail = find_support_resistance_with_strength(
+            df_plot, lookback=min(100, len(df_plot))
+        )
 
         # Additional plots (MAs, RSI)
         apds = []
@@ -68,12 +71,19 @@ class ChartGenerator:
         # Prepare hlines for support/resistance
         hlines = []
         hlines_colors = []
-        if sup_levels:
-            hlines.extend(sup_levels)
-            hlines_colors.extend(['green'] * len(sup_levels))
-        if res_levels:
-            hlines.extend(res_levels)
-            hlines_colors.extend(['red'] * len(res_levels))
+        hlines_widths = []
+        for sup in sup_levels_detail:
+            hlines.append(sup['level'])
+            hlines_colors.append('green')
+            # width based on count: min 0.5, max 2.0
+            width = min(2.0, max(0.5, 0.5 + (sup['count'] - 1) * 0.3))
+            hlines_widths.append(width)
+        for res in res_levels_detail:
+            hlines.append(res['level'])
+            hlines_colors.append('red')
+            width = min(2.0, max(0.5, 0.5 + (res['count'] - 1) * 0.3))
+            hlines_widths.append(width)
+
 
         # Plot
         fig, axes = mpf.plot(
@@ -85,9 +95,24 @@ class ChartGenerator:
             title=title,
             figsize=(12, 8),
             panel_ratios=(6, 2, 2),
-            hlines=dict(hlines=hlines, colors=hlines_colors, linestyle='--', linewidths=0.8),
+            hlines=dict(hlines=hlines, colors=hlines_colors, linestyle='--', linewidths=hlines_widths),
             returnfig=True
         )
+
+        ax = axes[0]  # main candlestick axis
+        x_last = len(df_plot) - 1  # last bar index (0-based)
+
+        for s in sup_levels_detail:
+            level = s['level']
+            ax.text(x_last + 0.5, level, f'{level:.2f}',
+                    color='green', fontsize=8, verticalalignment='center',
+                    bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.7, edgecolor='green'))
+
+        for r in res_levels_detail:
+            level = r['level']
+            ax.text(x_last + 0.5, level, f'{level:.2f}',
+                    color='red', fontsize=8, verticalalignment='center',
+                    bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.7, edgecolor='red'))
 
         # Save
         filename = f"{symbol}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"

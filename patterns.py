@@ -246,6 +246,44 @@ def detect_resistance_level(df, lookback=50, touch_tolerance=0.02, min_touches=2
         return True
     return False
 
+def find_support_resistance_with_strength(df, lookback=100, tolerance=0.02, min_touches=2):
+    """
+    Identify support and resistance levels with strength (number of touches).
+    Returns (support_levels, resistance_levels) where each is a list of dicts:
+        {'level': level_price, 'count': number_of_touches}
+    """
+    recent_df = df.iloc[-lookback:] if len(df) > lookback else df
+    swing_highs, swing_lows = _find_swing_points(recent_df, window=5)
+
+    # Helper to cluster and count
+    def cluster_with_counts(points, tol):
+        if len(points) == 0:
+            return []
+        points = np.sort(points)
+        clusters = []
+        counts = []
+        current_cluster = [points[0]]
+        for p in points[1:]:
+            if p / current_cluster[0] - 1 <= tol:
+                current_cluster.append(p)
+            else:
+                clusters.append(np.mean(current_cluster))
+                counts.append(len(current_cluster))
+                current_cluster = [p]
+        clusters.append(np.mean(current_cluster))
+        counts.append(len(current_cluster))
+        return [{'level': c, 'count': cnt} for c, cnt in zip(clusters, counts)]
+
+    sup_levels = cluster_with_counts(swing_lows, tolerance)
+    res_levels = cluster_with_counts(swing_highs, tolerance)
+
+    # Filter by minimum touches if desired
+    if min_touches > 1:
+        sup_levels = [s for s in sup_levels if s['count'] >= min_touches]
+        res_levels = [r for r in res_levels if r['count'] >= min_touches]
+
+    return sup_levels, res_levels
+
 def detect_support_bounce(df, lookback=100, tolerance=0.02, min_touches=2, candle_bullish=True):
     """
     Detect a bounce off a support level:

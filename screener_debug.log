@@ -1,0 +1,53 @@
+2026-05-03 09:14:57,053 | INFO     | Screener | Logging initialised | console=INFO | info_log=screener.log | debug_log=screener_debug.log
+2026-05-03 09:14:57,053 | DEBUG    | Screener | [LOGGING] DEBUG handler active — all IBKR callbacks will be traced
+2026-05-03 09:14:57,053 | INFO     | Screener | Running single scan | account=$100,000 | port=4002
+2026-05-03 09:14:57,215 | INFO     | Screener.IBKR | [CONN] Connecting → 127.0.0.1:4002 clientId=10
+2026-05-03 09:14:57,225 | DEBUG    | Screener.IBKR | [CONN] connectAck received
+2026-05-03 09:14:57,225 | DEBUG    | Screener.IBKR | [CONN] Reader thread started — awaiting nextValidId …
+2026-05-03 09:14:57,229 | INFO     | Screener.IBKR | [CONN] nextValidId=1 — TWS handshake complete
+2026-05-03 09:14:57,229 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2104 reqId=-1: Market data farm connection is OK:hfarm
+2026-05-03 09:14:57,229 | INFO     | Screener.IBKR | [CONN] ✅ Connected | port=4002 | marketDataType=4 (Delayed-Frozen)
+2026-05-03 09:14:57,229 | WARNING  | Screener.IBKR | [ERR ] code=2105 reqId=-1: HMDS data farm connection is broken:apachmds
+2026-05-03 09:14:57,229 | INFO     | Screener.IBKR | [CONN] NOTE: reqMarketDataType affects live/snapshot ticks ONLY. Historical bar requests use a separate IBKR data path and are unaffected by the market data type setting.
+2026-05-03 09:14:57,229 | WARNING  | Screener.IBKR | [ERR ] code=2105 reqId=-1: HMDS data farm connection is broken:ushmds
+2026-05-03 09:14:57,229 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2158 reqId=-1: Sec-def data farm connection is OK:secdefhk
+2026-05-03 09:14:57,229 | INFO     | Screener.Pipeline | Building S&P 500 universe via pytickersymbols...
+2026-05-03 09:14:57,239 | INFO     | Screener.Pipeline | pytickersymbols: 176 unique IBKR symbols loaded (7 duplicates removed)
+2026-05-03 09:14:57,239 | DEBUG    | Screener.Pipeline | First 10 symbols: ['MMM', 'ABT', 'ACN', 'ADBE', 'ALB', 'ALGN', 'ALLE', 'GOOGL', 'GOOG', 'AMZN']
+2026-05-03 09:14:57,239 | INFO     | Screener.Pipeline | ═══ Starting scan of 176 symbols ═══
+2026-05-03 09:14:57,240 | INFO     | Screener.Pipeline | ── Stage 1: Technical Screen ──
+2026-05-03 09:14:57,240 | INFO     | Screener.Pipeline |   [1/176] MMM
+2026-05-03 09:14:57,240 | INFO     | Screener.IBKR | [BARS] MMM: fetch start — days=252 duration='1 Y'
+2026-05-03 09:14:57,240 | DEBUG    | Screener.IBKR | [REQID] allocated=3001
+2026-05-03 09:14:57,240 | DEBUG    | Screener.IBKR | [QUAL] → reqContractDetails reqId=3001 sym=MMM
+2026-05-03 09:15:02,486 | WARNING  | Screener.IBKR | [ERR ] code=1100 reqId=-1: Connectivity between IBKR and Trader Workstation has been lost.
+2026-05-03 09:15:04,873 | WARNING  | Screener.IBKR | [ERR ] code=2103 reqId=-1: Market data farm connection is broken:hfarm
+2026-05-03 09:15:04,875 | WARNING  | Screener.IBKR | [ERR ] code=2157 reqId=-1: Sec-def data farm connection is broken:secdefhk
+2026-05-03 09:15:04,875 | WARNING  | Screener.IBKR | [ERR ] code=2105 reqId=-1: HMDS data farm connection is broken:apachmds
+2026-05-03 09:15:04,875 | WARNING  | Screener.IBKR | [ERR ] code=2105 reqId=-1: HMDS data farm connection is broken:ushmds
+2026-05-03 09:15:07,178 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2106 reqId=-1: HMDS data farm connection is OK:apachmds
+2026-05-03 09:15:07,245 | WARNING  | Screener.IBKR | [QUAL] ✗ MMM: no contract details returned (signalled=False count=0)
+         Symbol may be delisted, mis-spelled, or not tradeable on your account tier. Falling back to bare contract.
+2026-05-03 09:15:07,246 | DEBUG    | Screener.IBKR | [BARS] MMM: using contract conId=0 primaryExch=(unset) exch=SMART
+2026-05-03 09:15:07,246 | DEBUG    | Screener.IBKR | [REQID] allocated=3002
+2026-05-03 09:15:07,246 | DEBUG    | Screener.IBKR | [PACE] Slot granted at 19:15:07.246 ET
+2026-05-03 09:15:07,246 | INFO     | Screener.IBKR | [BARS] → reqHistoricalData reqId=3002 sym=MMM duration='1 Y' barSize='1 day' whatToShow=TRADES useRTH=1 attempt=1/2
+2026-05-03 09:15:07,247 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 waiting up to 30.0s …
+2026-05-03 09:15:07,426 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2158 reqId=-1: Sec-def data farm connection is OK:secdefhk
+2026-05-03 09:15:07,490 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2104 reqId=-1: Market data farm connection is OK:hfarm
+2026-05-03 09:15:13,474 | DEBUG    | Screener.IBKR | [ERR ] INFO code=2106 reqId=-1: HMDS data farm connection is OK:ushmds
+2026-05-03 09:15:13,923 | WARNING  | Screener.IBKR | [ERR ] code=1102 reqId=-1: Connectivity between IBKR and Trader Workstation has been restored - data maintained. All data farms are connected: hfarm; apachmds; ushmds; secdefhk.
+2026-05-03 09:15:14,570 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 FIRST bar: date=20250502 O=140.0 H=143.04 L=139.29 C=142.08 V=1422727.0
+2026-05-03 09:15:14,571 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 bar #50: date=20250716 C=157.56
+2026-05-03 09:15:14,572 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 bar #100: date=20250925 C=153.03
+2026-05-03 09:15:14,573 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 bar #150: date=20251205 C=167.48
+2026-05-03 09:15:14,573 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 bar #200: date=20260219 C=165.05
+2026-05-03 09:15:14,574 | DEBUG    | Screener.IBKR | [BARS] reqId=3002 bar #250: date=20260501 C=142.5
+2026-05-03 09:15:14,574 | INFO     | Screener.IBKR | [BARS] ✅ historicalDataEnd reqId=3002 sym=MMM bars=251 range=20250502 19:15:06 US/Eastern→20260502 19:15:06 US/Eastern [TRADES/1 Y] elapsed=7.33s
+2026-05-03 09:15:14,574 | INFO     | Screener.IBKR | [BARS] ✅ MMM 251 bars [TRADES] in 7.3s | first=20250502 last=20260501
+2026-05-03 09:15:14,630 | INFO     | Screener.Pipeline |   [2/176] ABT
+2026-05-03 09:15:14,631 | INFO     | Screener.IBKR | [BARS] ABT: fetch start — days=252 duration='1 Y'
+2026-05-03 09:15:14,631 | DEBUG    | Screener.IBKR | [REQID] allocated=3003
+2026-05-03 09:15:14,631 | DEBUG    | Screener.IBKR | [QUAL] → reqContractDetails reqId=3003 sym=ABT
+2026-05-03 09:15:14,694 | WARNING  | Screener.IBKR | [CONN] connectionClosed — TWS dropped the connection!
+2026-05-03 09:15:23,945 | INFO     | Screener.IBKR | [CONN] Disconnecting from IBKR
