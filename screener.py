@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 
 class ScreenerWorker:
-    def __init__(self, symbol, client_id, host='127.0.0.1', port=4002):
+    def __init__(self, symbol, client_id, host='192.168.1.116', port=4002):
         self.symbol = symbol
         self.client_id = client_id
         self.host = host

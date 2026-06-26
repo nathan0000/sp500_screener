@@ -3,7 +3,7 @@ import logging
 
 # Configuration settings
 IBKR_CONFIG = {
-    'host': '127.0.0.1',
+    'host': '192.168.1.116',
     'port': 4002,  # TWS Paper: 7497, Live: 7496, Gateway: 4002
     'client_id': 1
 }

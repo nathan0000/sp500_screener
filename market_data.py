@@ -81,7 +81,7 @@ def create_stock_contract(symbol):
 class MarketDataModule:
     """Main class for retrieving market data from IBKR"""
     
-    def __init__(self, host='127.0.0.1', port=4002, client_id=1):
+    def __init__(self, host='192.168.1.116', port=4002, client_id=1):
         self.host = host
         self.port = port
         self.client_id = client_id
